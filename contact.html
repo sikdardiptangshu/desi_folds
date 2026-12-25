@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact DESI FOLD — Inquiries &amp; Official Instagram</title>
+  <meta name="description" content="Contact DESI FOLD for custom T-shirts, shirts, hoodies, and handkerchief inquiries. Connect via our contact form or official Instagram @desifold." />
+  <link rel="canonical" href="https://desifold.in/contact.html" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/brand.css" />
+</head>
+<body class="min-h-screen flex flex-col">
+  <div id="df-site-header"></div>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-12 space-y-10">
+    <section class="border-b border-[#183D32]/15 pb-8 space-y-2 max-w-2xl">
+      <span class="text-xs font-semibold uppercase tracking-[0.16em] text-[#B65B43]">Get in Touch</span>
+      <h1 class="font-editorial text-3xl sm:text-4xl font-bold text-[#183D32]">Contact DESI FOLD</h1>
+      <p class="text-xs sm:text-sm text-[#242522]/80 leading-relaxed">
+        Questions about custom orders, fabrics, handkerchief batches, or artwork preparation? Reach out using the form below or connect on our official Instagram.
+      </p>
+    </section>
+
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <!-- Official Channels -->
+      <div class="lg:col-span-5 space-y-6">
+        <div class="df-surface p-6 space-y-4">
+          <div class="flex items-center gap-2.5">
+            <i data-lucide="instagram" class="w-5 h-5 text-[#B65B43]"></i>
+            <h2 class="font-editorial text-xl font-bold text-[#183D32]">Follow Us on Instagram</h2>
+          </div>
+          <p class="text-xs sm:text-sm text-[#242522]/80 leading-relaxed">
+            View custom drops, design inspiration, and reach our social desk directly on Instagram.
+          </p>
+          <a href="https://www.instagram.com/desifold/" target="_blank" rel="noopener noreferrer" class="df-btn-primary w-full py-2.5 px-4 text-xs font-semibold inline-flex items-center justify-center gap-2">
+            <i data-lucide="instagram" class="w-4 h-4 text-[#D98A32]"></i>
+            <span>Follow @desifold on Instagram</span>
+          </a>
+          <p class="text-[11px] text-[#242522]/70 break-all">
+            Official Profile: <a href="https://www.instagram.com/desifold/" target="_blank" rel="noopener noreferrer" class="underline text-[#183D32]">https://www.instagram.com/desifold/</a>
+          </p>
+        </div>
+
+        <div class="df-surface p-6 space-y-3">
+          <h3 class="text-sm font-bold text-[#183D32]">Direct Contact Details</h3>
+          <div class="divide-y divide-[#183D32]/10 text-xs">
+            <div class="py-2.5 flex items-center justify-between gap-2">
+              <span class="text-[#242522]/75 inline-flex items-center gap-1.5">
+                <i data-lucide="phone" class="w-4 h-4 text-[#183D32]"></i>
+                <span>Phone</span>
+              </span>
+              <a href="tel:+917003288747" class="font-semibold text-[#183D32] underline">+91 70032 88747</a>
+            </div>
+            <div class="py-2.5 flex items-center justify-between gap-2">
+              <span class="text-[#242522]/75 inline-flex items-center gap-1.5">
+                <i data-lucide="mail" class="w-4 h-4 text-[#183D32]"></i>
+                <span>Email</span>
+              </span>
+              <a href="mailto:desifold2025@gmail.com" class="font-semibold text-[#183D32] underline break-all">desifold2025@gmail.com</a>
+            </div>
+            <div class="py-2.5 flex items-center justify-between gap-2">
+              <span class="text-[#242522]/75 inline-flex items-center gap-1.5">
+                <i data-lucide="instagram" class="w-4 h-4 text-[#183D32]"></i>
+                <span>Instagram</span>
+              </span>
+              <a href="https://www.instagram.com/desifold/" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#183D32] underline">@desifold</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="lg:col-span-7 df-surface p-6 sm:p-8">
+        <h2 class="font-editorial text-xl font-bold text-[#183D32] mb-1">Send an Inquiry</h2>
+        <p class="text-xs text-[#242522]/75 mb-6">All fields marked with * are required.</p>
+
+        <div id="contact-feedback" class="hidden mb-5 p-4 rounded-md border text-xs leading-relaxed" role="alert"></div>
+
+        <form id="df-contact-form" novalidate class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="c-name" class="block text-xs font-semibold text-[#183D32] mb-1">Full Name *</label>
+              <input id="c-name" name="name" type="text" required maxlength="100" autocomplete="name" placeholder="Your name" class="w-full px-3 py-2.5 text-sm rounded-md bg-[#F5F0E6]/60 border border-[#183D32]/25 text-[#242522]" />
+            </div>
+            <div>
+              <label for="c-email" class="block text-xs font-semibold text-[#183D32] mb-1">Email Address *</label>
+              <input id="c-email" name="email" type="email" required maxlength="150" autocomplete="email" placeholder="you@example.com" class="w-full px-3 py-2.5 text-sm rounded-md bg-[#F5F0E6]/60 border border-[#183D32]/25 text-[#242522]" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="c-phone" class="block text-xs font-semibold text-[#183D32] mb-1">Phone Number *</label>
+              <input id="c-phone" name="phone" type="tel" required maxlength="20" autocomplete="tel" placeholder="+91 9XXXXXXXXX" class="w-full px-3 py-2.5 text-sm rounded-md bg-[#F5F0E6]/60 border border-[#183D32]/25 text-[#242522]" />
+            </div>
+            <div>
+              <label for="c-subject" class="block text-xs font-semibold text-[#183D32] mb-1">Subject *</label>
+              <input id="c-subject" name="subject" type="text" required maxlength="140" placeholder="Custom shirt / handkerchief inquiry" class="w-full px-3 py-2.5 text-sm rounded-md bg-[#F5F0E6]/60 border border-[#183D32]/25 text-[#242522]" />
+            </div>
+          </div>
+
+          <div>
+            <label for="c-message" class="block text-xs font-semibold text-[#183D32] mb-1">Message *</label>
+            <textarea id="c-message" name="message" rows="5" required maxlength="2000" placeholder="Tell us about your garment style, fabric preference, quantity, or design question..." class="w-full px-3 py-2.5 text-sm rounded-md bg-[#F5F0E6]/60 border border-[#183D32]/25 text-[#242522]"></textarea>
+          </div>
+
+          <!-- DPDP Compliant Separate Consent Checkboxes -->
+          <div class="space-y-2.5 pt-2 border-t border-[#183D32]/15">
+            <label class="flex items-start gap-2.5 text-xs text-[#242522]/85 cursor-pointer">
+              <input id="c-privacy-consent" type="checkbox" required class="mt-0.5 accent-[#183D32] rounded" />
+              <span>
+                I consent to DESI FOLD collecting and using the details provided above solely to respond to my inquiry, in accordance with the <a href="privacy-policy.html" class="underline font-semibold text-[#183D32]">Privacy Policy</a>. *
+              </span>
+            </label>
+
+            <label class="flex items-start gap-2.5 text-xs text-[#242522]/75 cursor-pointer">
+              <input id="c-marketing-consent" type="checkbox" class="mt-0.5 accent-[#183D32] rounded" />
+              <span>
+                Optional: Keep me updated about new DESI FOLD collections and custom drops (you may withdraw consent at any time).
+              </span>
+            </label>
+          </div>
+
+          <div class="pt-2 flex flex-wrap items-center gap-3">
+            <button type="submit" class="df-btn-primary px-6 py-3 text-xs sm:text-sm font-semibold inline-flex items-center gap-2">
+              <i data-lucide="send" class="w-4 h-4 text-[#D98A32]"></i>
+              <span>Submit &amp; Open Email</span>
+            </button>
+            <button type="button" id="c-send-instagram" class="df-btn-outline px-5 py-3 text-xs font-semibold inline-flex items-center gap-2">
+              <i data-lucide="instagram" class="w-4 h-4"></i>
+              <span>Copy &amp; DM @desifold</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div id="df-site-footer"></div>
+
+  <script defer src="assets/js/catalog.js"></script>
+  <script defer src="assets/js/site.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('df-contact-form');
+      const feedback = document.getElementById('contact-feedback');
+      const igBtn = document.getElementById('c-send-instagram');
+      const emailTo = window.DesiFoldCatalog?.BRAND?.email || 'desifold2025@gmail.com';
+      const igDmUrl = window.DesiFoldCatalog?.BRAND?.instagramDmUrl || 'https://ig.me/m/desifold';
+
+      function showFeedback(isError, htmlText) {
+        feedback.className = isError
+          ? 'mb-5 p-4 rounded-md border border-[#B65B43] bg-[#B65B43]/10 text-[#242522] text-xs leading-relaxed'
+          : 'mb-5 p-4 rounded-md border border-[#183D32] bg-[#183D32]/10 text-[#183D32] text-xs leading-relaxed';
+        feedback.innerHTML = htmlText;
+        feedback.classList.remove('hidden');
+      }
+
+      function validateInputs() {
+        const name = document.getElementById('c-name').value.trim();
+        const email = document.getElementById('c-email').value.trim();
+        const phone = document.getElementById('c-phone').value.trim();
+        const subject = document.getElementById('c-subject').value.trim();
+        const message = document.getElementById('c-message').value.trim();
+        const privacyOk = document.getElementById('c-privacy-consent').checked;
+        const marketingOk = document.getElementById('c-marketing-consent').checked;
+
+        if (!name || name.length < 2) return { err: 'Please enter your full name.' };
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { err: 'Please enter a valid email address.' };
+        if (!/^[+\d\s()-]{7,20}$/.test(phone)) return { err: 'Please enter a valid phone number.' };
+        if (!subject || subject.length < 3) return { err: 'Please enter a subject for your inquiry.' };
+        if (!message || message.length < 10) return { err: 'Please enter a message of at least 10 characters.' };
+        if (!privacyOk) return { err: 'Please accept the Privacy Policy consent checkbox before submitting.' };
+
+        return { data: { name, email, phone, subject, message, marketingOk } };
+      }
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const res = validateInputs();
+        if (res.err) {
+          showFeedback(true, `<strong>Check required fields:</strong> ${window.DesiFoldSite.escapeHtml(res.err)}`);
+          return;
+        }
+
+        // Save locally for user reference (since static site has no backend mail server yet)
+        try {
+          const log = JSON.parse(localStorage.getItem('desifold_inquiries_v1') || '[]');
+          log.unshift({ ...res.data, submittedAt: new Date().toISOString() });
+          localStorage.setItem('desifold_inquiries_v1', JSON.stringify(log.slice(0, 10)));
+        } catch (_) {}
+
+        const safeName = window.DesiFoldSite.escapeHtml(res.data.name);
+        const mailBody = [
+          `Name: ${res.data.name}`,
+          `Email: ${res.data.email}`,
+          `Phone: ${res.data.phone}`,
+          `Message: ${res.data.message}`,
+          `Marketing Opt-in: ${res.data.marketingOk ? 'Yes' : 'No'}`,
+        ].join('\n');
+        window.location.href = `mailto:${emailTo}?subject=${encodeURIComponent(res.data.subject)}&body=${encodeURIComponent(mailBody)}`;
+        showFeedback(
+          false,
+          `<strong>Inquiry prepared for ${safeName}.</strong> Your email app has been opened addressed to <strong>${emailTo}</strong>. You can also click <em>Copy &amp; DM @desifold</em> to send via Instagram.`
+        );
+        window.DesiFoldSite.showToast('Inquiry prepared');
+      });
+
+      igBtn.addEventListener('click', async () => {
+        const res = validateInputs();
+        if (res.err) {
+          showFeedback(true, `<strong>Check required fields:</strong> ${window.DesiFoldSite.escapeHtml(res.err)}`);
+          return;
+        }
+        const d = res.data;
+        const text = [
+          'Hello DESI FOLD! New website inquiry:',
+          `Name: ${d.name}`,
+          `Email: ${d.email}`,
+          `Phone: ${d.phone}`,
+          `Subject: ${d.subject}`,
+          `Message: ${d.message}`,
+        ].join('\n');
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+          }
+        } catch (_) {}
+        window.open(igDmUrl, '_blank', 'noopener,noreferrer');
+        showFeedback(false, 'Your inquiry message was copied to clipboard and <strong>@desifold</strong> Instagram DM was opened. Paste the message inside Instagram to send.');
+      });
+    });
+  </script>
+</body>
+</html>

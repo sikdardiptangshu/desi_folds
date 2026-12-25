@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DESI FOLD — Custom Clothing &amp; Handkerchief Design Studio</title>
+  <meta name="description" content="DESI FOLD is a modern Indian-rooted custom clothing brand. Design custom T-shirts, shirts, hoodies, and handkerchiefs in our 2D four-side customization studio." />
+  <link rel="canonical" href="https://desifold.in/" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+
+  <meta property="og:title" content="DESI FOLD — Custom Apparel &amp; Handkerchiefs" />
+  <meta property="og:description" content="Because BASIC was never the assignment || Custom-designed handkerchiefs and customise shirts." />
+  <meta property="og:type" content="website" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/brand.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "DESI FOLD",
+    "url": "https://desifold.in/",
+    "sameAs": [
+      "https://www.instagram.com/desifold/"
+    ]
+  }
+  </script>
+</head>
+<body class="min-h-screen flex flex-col">
+  <div id="df-site-header"></div>
+
+  <main class="flex-1">
+    <!-- 1. HERO SECTION -->
+    <section class="border-b border-[#183D32]/15 bg-[#F5F0E6]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <div class="lg:col-span-6 space-y-6">
+          <div class="inline-flex items-center gap-2.5 border-b border-[#183D32]/25 pb-2">
+            <span class="w-2 h-2 rounded-full bg-[#D98A32]"></span>
+            <span class="text-xs font-semibold uppercase tracking-[0.18em] text-[#183D32]">DESI FOLD · Custom Studio</span>
+          </div>
+
+          <h1 class="font-editorial text-4xl sm:text-5xl lg:text-[54px] font-bold leading-[1.08] text-[#183D32]">
+            Apparel &amp; Handkerchiefs Built for Individual Expression.
+          </h1>
+
+          <p class="text-sm sm:text-base leading-relaxed text-[#242522]/85 max-w-xl">
+            Rooted in modern Indian character, DESI FOLD lets you design custom T-shirts, hoodies, and customizable handkerchiefs directly on a clean 2D four-side studio canvas.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a href="shop.html" class="df-btn-primary px-6 py-3 text-xs sm:text-sm font-semibold inline-flex items-center gap-2">
+              <i data-lucide="shopping-bag" class="w-4 h-4 text-[#D98A32]"></i>
+              <span>Shop Now</span>
+            </a>
+            <a href="studio.html" class="df-btn-accent px-6 py-3 text-xs sm:text-sm font-semibold inline-flex items-center gap-2">
+              <i data-lucide="pen-tool" class="w-4 h-4"></i>
+              <span>Customize Your Clothing</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-[#183D32]/15">
+            <div>
+              <div class="text-xs font-bold text-[#183D32]">4-Side 2D Editor</div>
+              <div class="text-[11px] text-[#242522]/75 mt-0.5">Front, Back, Left &amp; Right Sleeve</div>
+            </div>
+            <div>
+              <div class="text-xs font-bold text-[#183D32]">Handkerchiefs</div>
+              <div class="text-[11px] text-[#242522]/75 mt-0.5">Dedicated square 2D canvas</div>
+            </div>
+            <div>
+              <div class="text-xs font-bold text-[#183D32]">4-JPG Proof Export</div>
+              <div class="text-[11px] text-[#242522]/75 mt-0.5">Download &amp; order on Instagram</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Clean Flat 2D Apparel & Handkerchief Showcase -->
+        <div class="lg:col-span-6 grid grid-cols-2 gap-4">
+          <div class="df-surface p-4 flex flex-col items-center">
+            <canvas id="hero-canvas-shirt" width="320" height="360" class="w-full max-w-[260px] h-auto" aria-label="DESI FOLD Custom T-Shirt 2D Mockup"></canvas>
+            <div class="w-full pt-3 mt-2 border-t border-[#183D32]/10 flex items-center justify-between">
+              <span class="text-xs font-semibold text-[#183D32]">Custom T-Shirts</span>
+              <a href="studio.html?product=t-shirt" class="text-[11px] font-semibold text-[#B65B43] hover:underline">Edit in 2D</a>
+            </div>
+          </div>
+          <div class="df-surface p-4 flex flex-col items-center">
+            <canvas id="hero-canvas-hanky" width="320" height="360" class="w-full max-w-[260px] h-auto" aria-label="DESI FOLD Customizable Handkerchief 2D Mockup"></canvas>
+            <div class="w-full pt-3 mt-2 border-t border-[#183D32]/10 flex items-center justify-between">
+              <span class="text-xs font-semibold text-[#183D32]">Handkerchiefs</span>
+              <a href="studio.html?product=handkerchief" class="text-[11px] font-semibold text-[#B65B43] hover:underline">Edit in 2D</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. FEATURED COLLECTIONS -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-14 space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#183D32]/15 pb-5">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-[0.16em] text-[#B65B43]">Collections</span>
+          <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#183D32] mt-1">Featured Custom Categories</h2>
+        </div>
+        <a href="shop.html" class="text-xs font-semibold text-[#183D32] inline-flex items-center gap-1.5 hover:underline">
+          <span>View All Products</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+
+      <div id="home-collections-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Populated cleanly via JS -->
+      </div>
+    </section>
+
+    <!-- 3. HOW IT WORKS -->
+    <section class="border-y border-[#183D32]/15 bg-[#EFE9DC]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-14 space-y-8">
+        <div class="max-w-xl">
+          <span class="text-xs font-semibold uppercase tracking-[0.16em] text-[#B65B43]">Process</span>
+          <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#183D32] mt-1">How the 2D Studio Works</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="df-surface p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold tracking-widest text-[#D98A32]">01</span>
+              <i data-lucide="shirt" class="w-5 h-5 text-[#183D32]"></i>
+            </div>
+            <h3 class="text-sm font-bold text-[#183D32]">Select Product &amp; Fabric</h3>
+            <p class="text-xs leading-relaxed text-[#242522]/80">Pick a T-shirt, hoodie, or customizable handkerchief, then choose fabric type, GSM weight, colour, and size.</p>
+          </div>
+
+          <div class="df-surface p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold tracking-widest text-[#D98A32]">02</span>
+              <i data-lucide="layers" class="w-5 h-5 text-[#183D32]"></i>
+            </div>
+            <h3 class="text-sm font-bold text-[#183D32]">Customize All 4 Sides</h3>
+            <p class="text-xs leading-relaxed text-[#242522]/80">Design independently on Front, Back, Left Sleeve, and Right Sleeve with artwork uploads, fonts, shapes, and motifs.</p>
+          </div>
+
+          <div class="df-surface p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold tracking-widest text-[#D98A32]">03</span>
+              <i data-lucide="image" class="w-5 h-5 text-[#183D32]"></i>
+            </div>
+            <h3 class="text-sm font-bold text-[#183D32]">Export 4-Side JPG Previews</h3>
+            <p class="text-xs leading-relaxed text-[#242522]/80">Verify every side in the four-view proof modal and download four complete garment mockup JPGs.</p>
+          </div>
+
+          <div class="df-surface p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold tracking-widest text-[#D98A32]">04</span>
+              <i data-lucide="instagram" class="w-5 h-5 text-[#183D32]"></i>
+            </div>
+            <h3 class="text-sm font-bold text-[#183D32]">Place Order on Instagram</h3>
+            <p class="text-xs leading-relaxed text-[#242522]/80">Copy your generated order summary, open @desifold DM on Instagram, and attach your 4 exported JPG proofs.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. FABRIC SELECTION INTRODUCTION -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-14 space-y-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-4 space-y-3">
+          <span class="text-xs font-semibold uppercase tracking-[0.16em] text-[#B65B43]">Materials</span>
+          <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#183D32]">Fabric Options Built for Custom Prints</h2>
+          <p class="text-xs sm:text-sm leading-relaxed text-[#242522]/80">
+            Every DESI FOLD piece starts with choosing a base weave that matches how you wear it — from everyday cotton to structured heavyweight drapes.
+          </p>
+          <a href="studio.html" class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#183D32] underline pt-1">
+            <span>Compare fabrics in Studio</span>
+            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+
+        <div class="lg:col-span-8 divide-y divide-[#183D32]/15 border-y border-[#183D32]/15 bg-white px-5 rounded-lg">
+          <div class="py-4">
+            <h3 class="text-sm font-bold text-[#183D32]">Cotton</h3>
+            <p class="text-xs text-[#242522]/75 mt-0.5">Breathable everyday natural cotton weave.</p>
+          </div>
+          <div class="py-4">
+            <h3 class="text-sm font-bold text-[#183D32]">Premium Cotton</h3>
+            <p class="text-xs text-[#242522]/75 mt-0.5">Smooth, dense long-staple cotton finish.</p>
+          </div>
+          <div class="py-4">
+            <h3 class="text-sm font-bold text-[#183D32]">Oversized Cotton</h3>
+            <p class="text-xs text-[#242522]/75 mt-0.5">Structured, heavier drape suited for relaxed fits.</p>
+          </div>
+          <div class="py-4">
+            <h3 class="text-sm font-bold text-[#183D32]">Blended Fabric</h3>
+            <p class="text-xs text-[#242522]/75 mt-0.5">Cotton-polyester blend for shape retention and crisp prints.</p>
+          </div>
+          <div class="py-4">
+            <h3 class="text-sm font-bold text-[#183D32]">Polyester</h3>
+            <p class="text-xs text-[#242522]/75 mt-0.5">Lightweight synthetic weave suited for vibrant prints.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FEATURED DESIGNS -->
+    <section class="border-t border-[#183D32]/15 bg-[#EFE9DC]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-14 space-y-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-[0.16em] text-[#B65B43]">Templates</span>
+            <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#183D32] mt-1">Featured Starting Layouts</h2>
+          </div>
+          <a href="studio.html" class="df-btn-primary px-4 py-2 text-xs font-semibold inline-flex items-center gap-1.5 self-start sm:self-auto">
+            <i data-lucide="sliders" class="w-4 h-4 text-[#D98A32]"></i>
+            <span>Start From Blank Canvas</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="df-surface p-5 flex flex-col justify-between gap-4">
+            <canvas id="featured-design-1" width="320" height="320" class="w-full h-auto bg-[#F5F0E6] rounded-md border border-[#183D32]/10" aria-label="DESI FOLD Sacred Lotus T-Shirt Preview"></canvas>
+            <div class="space-y-2">
+              <h3 class="text-sm font-bold text-[#183D32]">Lotus Crest · T-Shirt</h3>
+              <p class="text-xs text-[#242522]/75">Warm Ivory base with Forest Green &amp; Saffron motif placement.</p>
+              <a href="studio.html?product=t-shirt&template=lotus-crest" class="df-btn-outline w-full py-2 text-xs font-semibold inline-flex items-center justify-center gap-1.5">
+                <span>Customize This Layout</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="df-surface p-5 flex flex-col justify-between gap-4">
+            <canvas id="featured-design-2" width="320" height="320" class="w-full h-auto bg-[#F5F0E6] rounded-md border border-[#183D32]/10" aria-label="DESI FOLD Jharokha Hoodie Preview"></canvas>
+            <div class="space-y-2">
+              <h3 class="text-sm font-bold text-[#183D32]">Jharokha Monogram · Hoodie</h3>
+              <p class="text-xs text-[#242522]/75">Minimal front/back arch placement on Forest Green pullover hoodie.</p>
+              <a href="studio.html?product=hoodie&template=jharokha-archive" class="df-btn-outline w-full py-2 text-xs font-semibold inline-flex items-center justify-center gap-1.5">
+                <span>Customize This Layout</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="df-surface p-5 flex flex-col justify-between gap-4">
+            <canvas id="featured-design-3" width="320" height="320" class="w-full h-auto bg-[#F5F0E6] rounded-md border border-[#183D32]/10" aria-label="DESI FOLD Customizable Handkerchief Preview"></canvas>
+            <div class="space-y-2">
+              <h3 class="text-sm font-bold text-[#183D32]">Fold Frame · Customizable Handkerchief</h3>
+              <p class="text-xs text-[#242522]/75">Square flat-hemmed handkerchief with custom centre emblem and initials.</p>
+              <a href="studio.html?product=handkerchief&template=hanky-monogram" class="df-btn-outline w-full py-2 text-xs font-semibold inline-flex items-center justify-center gap-1.5">
+                <span>Customize This Layout</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. ABOUT DESI FOLD PREVIEW (EXACT REQUIRED TAGLINE) -->
+    <section class="border-t border-[#183D32]/15 bg-[#183D32] text-[#F5F0E6]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-8 space-y-4">
+          <span class="text-xs font-semibold uppercase tracking-[0.18em] text-[#D98A32]">About DESI FOLD</span>
+          <h2 class="font-editorial text-2xl sm:text-3xl font-bold leading-snug text-[#F5F0E6]">
+            Because BASIC was never the assignment || Custom-designed handkerchiefs and customise shirts.
+          </h2>
+          <p class="text-xs sm:text-sm leading-relaxed text-[#F5F0E6]/85 max-w-2xl">
+            DESI FOLD exists for people who treat clothing as personal language rather than generic inventory. From everyday pocket handkerchiefs to four-side custom shirts, tees, and hoodies, you control every motif, colour, and placement before anything is made.
+          </p>
+        </div>
+        <div class="lg:col-span-4 flex lg:justify-end">
+          <a href="about.html" class="df-btn-accent px-6 py-3 text-xs sm:text-sm font-semibold inline-flex items-center gap-2">
+            <span>Read Our Philosophy</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GENUINE CUSTOMER TESTIMONIALS (ZERO FAKE REVIEWS) -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-14 space-y-6">
+      <div class="border-b border-[#183D32]/15 pb-5 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-[0.16em] text-[#B65B43]">Customer Voices</span>
+          <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#183D32] mt-1">Verified Customer Feedback</h2>
+        </div>
+        <a href="contact.html" class="text-xs font-semibold text-[#183D32] underline">Share your order feedback</a>
+      </div>
+
+      <div class="df-surface p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div class="space-y-2 max-w-2xl">
+          <div class="inline-flex items-center gap-2 text-xs font-semibold text-[#183D32]">
+            <i data-lucide="shield-check" class="w-4 h-4 text-[#D98A32]"></i>
+            <span>No Fabricated Reviews Policy</span>
+          </div>
+          <p class="text-xs sm:text-sm leading-relaxed text-[#242522]/85">
+            DESI FOLD publishes only genuine, verified reviews from real orders. As customer pieces are delivered and reviewed, verified stories and fit notes will appear in this space.
+          </p>
+        </div>
+        <a href="https://www.instagram.com/desifold/" target="_blank" rel="noopener noreferrer" class="df-btn-outline px-5 py-2.5 text-xs font-semibold inline-flex items-center gap-2 shrink-0">
+          <i data-lucide="instagram" class="w-4 h-4"></i>
+          <span>Tag @desifold on Instagram</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 8. INSTAGRAM SECTION -->
+    <section class="border-y border-[#183D32]/15 bg-[#EFE9DC]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-14 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div class="space-y-2 max-w-xl">
+          <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#B65B43]">
+            <i data-lucide="instagram" class="w-4 h-4"></i>
+            <span>@desifold</span>
+          </div>
+          <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#183D32]">Follow DESI FOLD on Instagram</h2>
+          <p class="text-xs sm:text-sm text-[#242522]/80 leading-relaxed">
+            Explore fresh handkerchief drops, custom shirt layouts, and community styling ideas directly on our official Instagram profile.
+          </p>
+        </div>
+        <a href="https://www.instagram.com/desifold/" target="_blank" rel="noopener noreferrer" class="df-btn-primary px-6 py-3 text-xs sm:text-sm font-semibold inline-flex items-center gap-2 shrink-0">
+          <i data-lucide="instagram" class="w-4 h-4 text-[#D98A32]"></i>
+          <span>Follow @desifold</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 9. FAQ SECTION -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-14 space-y-6">
+      <div>
+        <span class="text-xs font-semibold uppercase tracking-[0.16em] text-[#B65B43]">Questions</span>
+        <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#183D32] mt-1">Frequently Asked Questions</h2>
+      </div>
+
+      <div class="divide-y divide-[#183D32]/15 border-y border-[#183D32]/15 bg-white rounded-lg px-5">
+        <details class="py-4 group" open>
+          <summary class="flex items-center justify-between cursor-pointer list-none text-sm font-semibold text-[#183D32]">
+            <span>Can I customize all four sides of a shirt, T-shirt, or hoodie?</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 shrink-0"></i>
+          </summary>
+          <p class="text-xs sm:text-sm text-[#242522]/80 leading-relaxed mt-2">
+            Yes. Inside the 2D Customization Studio, you can switch freely between Front, Back, Left Sleeve, and Right Sleeve. Each side keeps its own independent artwork, text, and layer order without erasing your other sides.
+          </p>
+        </details>
+
+        <details class="py-4 group">
+          <summary class="flex items-center justify-between cursor-pointer list-none text-sm font-semibold text-[#183D32]">
+            <span>How does handkerchief customization work?</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 shrink-0"></i>
+          </summary>
+          <p class="text-xs sm:text-sm text-[#242522]/80 leading-relaxed mt-2">
+            Selecting Custom Handkerchief opens a flat square 2D canvas with stitched hem guides so you can place monograms, borders, uploaded graphics, or DESI FOLD motifs cleanly.
+          </p>
+        </details>
+
+        <details class="py-4 group">
+          <summary class="flex items-center justify-between cursor-pointer list-none text-sm font-semibold text-[#183D32]">
+            <span>How do the 4 JPG previews and Instagram ordering work?</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 shrink-0"></i>
+          </summary>
+          <p class="text-xs sm:text-sm text-[#242522]/80 leading-relaxed mt-2">
+            When you click Place Order or Download JPGs, DESI FOLD generates four complete mockup previews (Front, Back, Left Sleeve, Right Sleeve) with your designs applied. Because Instagram does not support automatic DM text insertion or file attachment via URL, DESI FOLD copies your order summary to your clipboard, downloads all 4 JPGs, and opens @desifold on Instagram so you can paste and attach them.
+          </p>
+        </details>
+
+        <details class="py-4 group">
+          <summary class="flex items-center justify-between cursor-pointer list-none text-sm font-semibold text-[#183D32]">
+            <span>What image formats can I upload into the 2D studio?</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 shrink-0"></i>
+          </summary>
+          <p class="text-xs sm:text-sm text-[#242522]/80 leading-relaxed mt-2">
+            You can upload PNG, JPG, SVG, and WebP artwork. If your graphic has a solid white or uniform background, select it in the studio and use the built-in background remover tool.
+          </p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <div id="df-site-footer"></div>
+
+  <script defer src="assets/js/catalog.js"></script>
+  <script defer src="assets/js/site.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const cat = window.DesiFoldCatalog;
+      if (!cat) return;
+
+      // Render hero flat 2D mockups
+      const shirtCanvas = document.getElementById('hero-canvas-shirt');
+      if (shirtCanvas) {
+        const ctx = shirtCanvas.getContext('2d');
+        cat.drawGarmentMockup2D(ctx, {
+          styleId: 't-shirt',
+          sideId: 'front',
+          color: '#183D32',
+          W: shirtCanvas.width,
+          H: shirtCanvas.height,
+        });
+        ctx.fillStyle = '#D98A32';
+        ctx.font = 'bold 14px "Playfair Display", Georgia, serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('DESI FOLD', shirtCanvas.width / 2, shirtCanvas.height * 0.44);
+      }
+
+      const hankyCanvas = document.getElementById('hero-canvas-hanky');
+      if (hankyCanvas) {
+        const ctx = hankyCanvas.getContext('2d');
+        cat.drawGarmentMockup2D(ctx, {
+          styleId: 'handkerchief',
+          sideId: 'front',
+          color: '#F5F0E6',
+          W: hankyCanvas.width,
+          H: hankyCanvas.height,
+        });
+        ctx.fillStyle = '#183D32';
+        ctx.font = 'bold 18px "Playfair Display", Georgia, serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('DESI FOLD', hankyCanvas.width / 2, hankyCanvas.height / 2);
+        ctx.fillStyle = '#B65B43';
+        ctx.font = '600 10px Inter, sans-serif';
+        ctx.fillText('HANDKERCHIEF', hankyCanvas.width / 2, hankyCanvas.height / 2 + 20);
+      }
+
+      // Render Featured Collections Grid (ONLY 3 CATEGORIES, ZERO PRICES)
+      const grid = document.getElementById('home-collections-grid');
+      if (grid) {
+        const cards = [
+          {
+            styleId: 't-shirt',
+            title: 'T-Shirt',
+            color: '#F5F0E6',
+            desc: 'Classic crew-neck T-shirt with four-side 2D customization (Front, Back, Left & Right Sleeve).',
+          },
+          {
+            styleId: 'hoodie',
+            title: 'Hoodie',
+            color: '#242522',
+            desc: 'Pullover hoodie with lined hood, pouch pocket, and four-side 2D print support.',
+          },
+          {
+            styleId: 'handkerchief',
+            title: 'Customizable Handkerchief',
+            color: '#B65B43',
+            desc: 'Square flat-hemmed handkerchief with dedicated 2D monogram & border design.',
+          },
+        ];
+
+        grid.innerHTML = cards
+          .map(
+            (c, idx) => `
+          <div class="df-surface p-4 flex flex-col justify-between gap-4">
+            <canvas id="col-canvas-${idx}" width="280" height="280" class="w-full h-auto bg-[#F5F0E6] rounded-md border border-[#183D32]/10" aria-label="${c.title} Preview"></canvas>
+            <div class="space-y-2">
+              <h3 class="text-sm font-bold text-[#183D32]">${c.title}</h3>
+              <p class="text-xs text-[#242522]/75 leading-relaxed">${c.desc}</p>
+              <a href="studio.html?product=${c.styleId}" class="df-btn-primary w-full py-2 text-xs font-semibold inline-flex items-center justify-center gap-1.5">
+                <span>Customize Now</span>
+              </a>
+            </div>
+          </div>
+        `
+          )
+          .join('');
+
+        cards.forEach((c, idx) => {
+          const el = document.getElementById(`col-canvas-${idx}`);
+          if (el) {
+            cat.drawGarmentMockup2D(el.getContext('2d'), {
+              styleId: c.styleId,
+              sideId: 'front',
+              color: c.color,
+              W: el.width,
+              H: el.height,
+            });
+          }
+        });
+      }
+
+      // Render Featured Designs
+      const f1 = document.getElementById('featured-design-1');
+      if (f1) {
+        const ctx = f1.getContext('2d');
+        cat.drawGarmentMockup2D(ctx, { styleId: 't-shirt', sideId: 'front', color: '#F5F0E6', W: f1.width, H: f1.height });
+        ctx.fillStyle = '#183D32';
+        ctx.font = 'bold 16px "Playfair Display", Georgia, serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('DESI FOLD', f1.width / 2, f1.height * 0.44);
+        ctx.fillStyle = '#D98A32';
+        ctx.font = 'bold 9px Inter, sans-serif';
+        ctx.fillText('INDIVIDUAL BY DESIGN', f1.width / 2, f1.height * 0.50);
+      }
+
+      const f2 = document.getElementById('featured-design-2');
+      if (f2) {
+        const ctx = f2.getContext('2d');
+        cat.drawGarmentMockup2D(ctx, { styleId: 'hoodie', sideId: 'front', color: '#183D32', W: f2.width, H: f2.height });
+        ctx.strokeStyle = '#D98A32';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(f2.width / 2 - 22, f2.height * 0.36, 44, 34);
+        ctx.fillStyle = '#F5F0E6';
+        ctx.font = 'bold 10px "Playfair Display", Georgia, serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('DF', f2.width / 2, f2.height * 0.36 + 21);
+      }
+
+      const f3 = document.getElementById('featured-design-3');
+      if (f3) {
+        const ctx = f3.getContext('2d');
+        cat.drawGarmentMockup2D(ctx, { styleId: 'handkerchief', sideId: 'front', color: '#F5F0E6', W: f3.width, H: f3.height });
+        ctx.strokeStyle = '#B65B43';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(f3.width * 0.25, f3.height * 0.25, f3.width * 0.50, f3.height * 0.50);
+        ctx.fillStyle = '#183D32';
+        ctx.font = 'bold 16px "Playfair Display", Georgia, serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('D · F', f3.width / 2, f3.height / 2 + 5);
+      }
+
+      if (window.lucide) window.lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

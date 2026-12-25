@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2D Customization Studio — DESI FOLD</title>
+  <meta name="description" content="Design custom T-shirts, hoodies, and customizable handkerchiefs in the DESI FOLD 2D four-side customization studio. Export 4 JPG previews and place orders via Instagram." />
+  <link rel="canonical" href="https://desifold.in/studio.html" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/brand.css" />
+</head>
+<body class="min-h-screen flex flex-col bg-[#F5F0E6] text-[#242522]">
+  <!-- TOP STUDIO TOOLBAR -->
+  <header class="sticky top-0 z-40 bg-[#183D32] text-[#F5F0E6] border-b border-[#F5F0E6]/15 px-3 sm:px-5 py-2.5">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <!-- Brand Identity (Clickable to Home) -->
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="flex items-center gap-2.5" aria-label="Return to DESI FOLD Home">
+          <span class="w-8 h-8 rounded-md flex items-center justify-center font-editorial font-bold text-sm bg-[#D98A32] text-[#183D32]">DF</span>
+          <div class="leading-none">
+            <span class="font-editorial tracking-[0.18em] font-bold text-sm sm:text-base block">DESI FOLD</span>
+            <span class="text-[10px] tracking-[0.12em] uppercase text-[#F5F0E6]/75 hidden sm:block mt-0.5">2D Design Studio</span>
+          </div>
+        </a>
+        <div class="hidden xl:flex items-center gap-3 pl-3 ml-1 border-l border-[#F5F0E6]/15 text-[11px]">
+          <a href="shop.html" class="text-[#F5F0E6]/80 hover:text-[#D98A32] df-transition">Collections</a>
+          <a href="about.html" class="text-[#F5F0E6]/80 hover:text-[#D98A32] df-transition">About</a>
+          <a href="contact.html" class="text-[#F5F0E6]/80 hover:text-[#D98A32] df-transition">Contact</a>
+        </div>
+      </div>
+
+      <!-- Center History & Zoom Controls -->
+      <div class="flex items-center gap-1 bg-black/20 px-2 py-1 rounded-md border border-white/10">
+        <button type="button" id="st-undo" title="Undo (Ctrl+Z)" class="p-1.5 rounded hover:bg-white/10 disabled:opacity-35 df-transition" aria-label="Undo">
+          <i data-lucide="undo-2" class="w-4 h-4"></i>
+        </button>
+        <button type="button" id="st-redo" title="Redo (Ctrl+Y)" class="p-1.5 rounded hover:bg-white/10 disabled:opacity-35 df-transition" aria-label="Redo">
+          <i data-lucide="redo-2" class="w-4 h-4"></i>
+        </button>
+
+        <div class="h-4 w-px bg-white/15 mx-1"></div>
+
+        <button type="button" id="st-zoom-out" title="Zoom Out" class="p-1.5 rounded hover:bg-white/10 df-transition" aria-label="Zoom Out">
+          <i data-lucide="zoom-out" class="w-4 h-4"></i>
+        </button>
+        <span id="st-zoom-label" class="text-xs font-mono px-1.5 min-w-[44px] text-center">100%</span>
+        <button type="button" id="st-zoom-in" title="Zoom In" class="p-1.5 rounded hover:bg-white/10 df-transition" aria-label="Zoom In">
+          <i data-lucide="zoom-in" class="w-4 h-4"></i>
+        </button>
+
+        <div class="hidden md:flex items-center gap-1.5 pl-2 ml-1 border-l border-white/15 text-[11px] text-[#F5F0E6]/85">
+          <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-[#D98A32]"></i>
+          <span id="st-autosave-label">Ready</span>
+        </div>
+      </div>
+
+      <!-- Right Action Buttons: Save, Download, Preview, Buy Now, Bag -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button type="button" id="st-save" class="px-2.5 py-1.5 rounded-md text-xs font-semibold bg-white/10 hover:bg-white/15 inline-flex items-center gap-1.5 df-transition">
+          <i data-lucide="save" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">Save</span>
+        </button>
+
+        <button type="button" id="st-download" class="px-2.5 py-1.5 rounded-md text-xs font-semibold bg-white/10 hover:bg-white/15 inline-flex items-center gap-1.5 df-transition" title="Download 4-Side Mockup JPGs">
+          <i data-lucide="download" class="w-4 h-4 text-[#D98A32]"></i>
+          <span class="hidden md:inline">Download JPGs</span>
+        </button>
+
+        <button type="button" id="st-preview" class="px-2.5 py-1.5 rounded-md text-xs font-semibold bg-white/10 hover:bg-white/15 inline-flex items-center gap-1.5 df-transition">
+          <i data-lucide="eye" class="w-4 h-4"></i>
+          <span class="hidden md:inline">Preview</span>
+        </button>
+
+        <button type="button" id="st-buy-now" class="px-3 py-1.5 rounded-md text-xs font-bold bg-[#D98A32] text-[#242522] hover:brightness-95 inline-flex items-center gap-1.5 df-transition">
+          <i data-lucide="instagram" class="w-4 h-4"></i>
+          <span>Place Order</span>
+        </button>
+
+        <button type="button" id="st-bag-btn" class="px-2.5 py-1.5 rounded-md text-xs font-semibold border border-white/25 hover:bg-white/10 inline-flex items-center gap-1.5 df-transition" aria-label="Open Bag">
+          <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+          <span data-bag-badge class="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-[#D98A32] text-[#242522]">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN 3-PANE 2D STUDIO WORKSPACE -->
+  <div class="flex-1 flex flex-col lg:flex-row min-h-0">
+    <!-- LEFT SIDEBAR: DESIGN TOOLS -->
+    <aside class="flex flex-col sm:flex-row lg:flex-row border-b lg:border-b-0 lg:border-r border-[#183D32]/15 bg-[#EFE9DC] shrink-0">
+      <nav id="st-tool-rail" class="flex sm:flex-col justify-around sm:justify-start gap-1 p-1.5 sm:p-2 border-b sm:border-b-0 sm:border-r border-[#183D32]/10 bg-[#E6DEC9] overflow-x-auto" aria-label="Studio Design Tools">
+        <button type="button" data-tab="product" class="st-rail-btn flex flex-col items-center gap-1 px-2 py-2.5 rounded-md text-[11px] font-semibold min-w-[64px]">
+          <i data-lucide="shirt" class="w-4 h-4"></i>
+          <span>Product</span>
+        </button>
+        <button type="button" data-tab="uploads" class="st-rail-btn flex flex-col items-center gap-1 px-2 py-2.5 rounded-md text-[11px] font-semibold min-w-[64px]">
+          <i data-lucide="image-plus" class="w-4 h-4"></i>
+          <span>Upload</span>
+        </button>
+        <button type="button" data-tab="text" class="st-rail-btn flex flex-col items-center gap-1 px-2 py-2.5 rounded-md text-[11px] font-semibold min-w-[64px]">
+          <i data-lucide="type" class="w-4 h-4"></i>
+          <span>Text</span>
+        </button>
+        <button type="button" data-tab="elements" class="st-rail-btn flex flex-col items-center gap-1 px-2 py-2.5 rounded-md text-[11px] font-semibold min-w-[64px]">
+          <i data-lucide="shapes" class="w-4 h-4"></i>
+          <span>Graphics</span>
+        </button>
+        <button type="button" data-tab="templates" class="st-rail-btn flex flex-col items-center gap-1 px-2 py-2.5 rounded-md text-[11px] font-semibold min-w-[64px]">
+          <i data-lucide="layout-template" class="w-4 h-4"></i>
+          <span>Templates</span>
+        </button>
+        <button type="button" data-tab="background" class="st-rail-btn flex flex-col items-center gap-1 px-2 py-2.5 rounded-md text-[11px] font-semibold min-w-[64px]">
+          <i data-lucide="palette" class="w-4 h-4"></i>
+          <span>Canvas</span>
+        </button>
+        <button type="button" data-tab="layers" class="st-rail-btn flex flex-col items-center gap-1 px-2 py-2.5 rounded-md text-[11px] font-semibold min-w-[64px]">
+          <i data-lucide="layers" class="w-4 h-4"></i>
+          <span>Layers</span>
+        </button>
+      </nav>
+
+      <div id="st-left-drawer" class="w-full sm:w-72 lg:w-76 xl:w-80 p-4 overflow-y-auto max-h-[380px] lg:max-h-[calc(100vh-58px)] space-y-4">
+        <!-- Rendered by studio.js -->
+      </div>
+    </aside>
+
+    <!-- CENTER WORKSPACE: 4-SIDE BAR + REALISTIC 2D MOCKUP + FABRIC CANVAS -->
+    <main class="flex-1 flex flex-col min-w-0 bg-[#F5F0E6]">
+      <!-- 4-Side Selector & Active Info Bar -->
+      <div class="px-3 sm:px-5 py-2.5 border-b border-[#183D32]/15 bg-white flex flex-wrap items-center justify-between gap-3">
+        <div id="st-sides-bar" class="flex items-center gap-1.5 overflow-x-auto max-w-full" role="tablist" aria-label="Clothing Sides">
+          <!-- FRONT, BACK, LEFT SLEEVE, RIGHT SLEEVE -->
+        </div>
+
+        <div class="flex items-center gap-2 text-xs text-[#242522]/80">
+          <span id="st-product-pill" class="font-semibold text-[#183D32]">Classic Crew T-Shirt</span>
+          <span class="text-[#183D32]/30">·</span>
+          <span id="st-side-pill" class="font-semibold text-[#B65B43]">FRONT</span>
+        </div>
+      </div>
+
+      <!-- Library check alert (only shown if CDN blocked) -->
+      <div id="st-cdn-warning" class="hidden px-4 py-2 bg-[#B65B43] text-white text-xs font-semibold text-center">
+        2D Canvas library (Fabric.js) could not load. Please check your internet connection and reload.
+      </div>
+
+      <!-- Interactive 2D Garment Mockup Stage -->
+      <div id="st-stage-scroll" class="flex-1 overflow-auto flex flex-col items-center justify-center p-4 sm:p-6 bg-[#EFE9DC]/60">
+        <div class="mb-2.5 w-full max-w-[540px] flex items-center justify-between text-[11px] font-medium text-[#242522]/75">
+          <span id="st-canvas-hint">Direct 2D Mockup · Drag, resize corners/sides, or rotate inside dashed print area</span>
+          <button type="button" id="st-reset-zoom" class="underline text-[#183D32] font-semibold">Reset Zoom</button>
+        </div>
+
+        <div id="st-zoom-stage" class="df-transition origin-center">
+          <div id="st-mockup-frame" class="relative rounded-lg border border-[#183D32]/15 bg-[#F5F0E6] shadow-sm overflow-hidden" style="width: 480px; height: 560px; max-width: 92vw;">
+            <!-- Flat 2D Garment Mockup Layer -->
+            <canvas id="st-garment-backdrop" width="480" height="560" class="w-full h-full block pointer-events-none"></canvas>
+
+            <!-- Dashed Printable Area Overlay + Interactive Fabric.js Canvas -->
+            <div id="st-fabric-mount" class="absolute border border-dashed border-[#D98A32]/85" style="left: 144px; top: 140px; width: 192px; height: 252px;">
+              <canvas id="st-fabric-canvas"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- RIGHT SIDEBAR: ELEMENT PROPERTIES OR ORDER SUMMARY -->
+    <aside id="st-right-inspector" class="w-full lg:w-80 border-t lg:border-t-0 lg:border-l border-[#183D32]/15 bg-[#EFE9DC] p-4 overflow-y-auto max-h-[540px] lg:max-h-[calc(100vh-58px)] shrink-0">
+      <!-- Rendered by studio.js -->
+    </aside>
+  </div>
+
+  <!-- FOUR-SIDE PREVIEW MODAL -->
+  <div id="st-preview-modal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Four-Side Preview">
+    <div class="w-full max-w-3xl max-h-[90vh] flex flex-col rounded-lg overflow-hidden bg-[#F5F0E6] border border-[#183D32]/25 shadow-xl">
+      <div class="px-5 py-4 bg-[#183D32] text-[#F5F0E6] flex items-center justify-between">
+        <div>
+          <h2 class="font-editorial text-lg font-bold">DESI FOLD — Complete Design Preview</h2>
+          <p class="text-[11px] text-[#F5F0E6]/80">Verify every side with your artwork placed on the 2D mockup before downloading or ordering.</p>
+        </div>
+        <button type="button" id="st-close-preview" class="p-1.5 rounded hover:bg-white/10" aria-label="Close Preview">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="st-preview-body" class="p-5 overflow-y-auto space-y-5"></div>
+    </div>
+  </div>
+
+  <!-- PLACE ORDER / INSTAGRAM CHECKOUT MODAL -->
+  <div id="st-buy-modal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Place Order via Instagram">
+    <div class="w-full max-w-lg max-h-[92vh] overflow-y-auto rounded-lg bg-[#F5F0E6] border border-[#183D32]/25 shadow-xl">
+      <div class="px-5 py-4 bg-[#183D32] text-[#F5F0E6] flex items-center justify-between">
+        <div>
+          <h2 class="font-editorial text-lg font-bold">Place Custom Order</h2>
+          <p class="text-[11px] text-[#F5F0E6]/80">Download 4 complete JPG previews, copy your order message, and send on Instagram DM.</p>
+        </div>
+        <button type="button" id="st-close-buy" class="p-1.5 rounded hover:bg-white/10" aria-label="Close Order Modal">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="st-buy-form" class="p-5 space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="st-cust-name" class="block text-xs font-semibold text-[#183D32] mb-1">Your Name *</label>
+            <input id="st-cust-name" type="text" required maxlength="80" placeholder="Enter your full name" class="w-full px-3 py-2 text-sm rounded-md bg-white border border-[#183D32]/25" />
+          </div>
+          <div>
+            <label for="st-cust-contact" class="block text-xs font-semibold text-[#183D32] mb-1">Phone or Instagram @handle *</label>
+            <input id="st-cust-contact" type="text" required maxlength="80" placeholder="+91 70032 88747 or @handle" class="w-full px-3 py-2 text-sm rounded-md bg-white border border-[#183D32]/25" />
+          </div>
+        </div>
+
+        <div>
+          <label for="st-cust-notes" class="block text-xs font-semibold text-[#183D32] mb-1">Delivery City / Custom Note (Optional)</label>
+          <input id="st-cust-notes" type="text" maxlength="160" placeholder="e.g., Kolkata — Please confirm placement" class="w-full px-3 py-2 text-sm rounded-md bg-white border border-[#183D32]/25" />
+        </div>
+
+        <div id="st-buy-summary" class="p-3.5 rounded-md bg-white border border-[#183D32]/15 text-xs space-y-1.5"></div>
+
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between">
+            <label for="st-order-msg-preview" class="text-xs font-semibold text-[#183D32]">Generated Order Message</label>
+            <button type="button" id="st-copy-order-msg" class="text-[11px] font-semibold underline text-[#B65B43]">Copy Message</button>
+          </div>
+          <textarea id="st-order-msg-preview" rows="5" readonly class="w-full p-2.5 text-[11px] font-mono rounded-md bg-white border border-[#183D32]/20 text-[#242522]"></textarea>
+        </div>
+
+        <div class="p-3 rounded-md bg-[#EFE9DC] border border-[#183D32]/15 text-[11px] text-[#242522]/85 leading-relaxed">
+          <strong>Instagram DM Notice:</strong> Instagram does not officially support automatic DM text insertion or automatic file attachment via URL. When you click below, DESI FOLD downloads your 4 JPG previews, copies your order message to clipboard, and opens <strong>@desifold</strong> on Instagram so you can paste and attach the 4 JPGs.
+        </div>
+
+        <div class="flex flex-wrap gap-2 pt-1">
+          <button type="submit" id="st-confirm-instagram" class="flex-1 py-2.5 px-4 rounded-md text-xs font-bold bg-[#183D32] text-[#F5F0E6] inline-flex items-center justify-center gap-2 hover:bg-[#133128]">
+            <i data-lucide="instagram" class="w-4 h-4 text-[#D98A32]"></i>
+            <span>Download JPGs, Copy &amp; Open Instagram</span>
+          </button>
+          <button type="button" id="st-cancel-buy" class="px-4 py-2.5 rounded-md text-xs font-semibold border border-[#183D32]/25 bg-white">
+            Cancel
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script defer src="assets/js/catalog.js"></script>
+  <script defer src="assets/js/site.js"></script>
+  <script defer src="assets/js/studio.js"></script>
+</body>
+</html>

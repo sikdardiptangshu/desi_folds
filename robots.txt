@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+
+# AI Search Crawlers (Allowed for brand & product discovery)
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://desifold.in/sitemap.xml

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Collections — DESI FOLD Custom Apparel &amp; Handkerchiefs</title>
+  <meta name="description" content="Explore DESI FOLD custom T-shirts, shirts, hoodies, and pocket handkerchiefs. Choose your fabric, colour, and customize every side in our 2D studio." />
+  <link rel="canonical" href="https://desifold.in/shop.html" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/brand.css" />
+</head>
+<body class="min-h-screen flex flex-col">
+  <div id="df-site-header"></div>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-12 space-y-10">
+    <section class="border-b border-[#183D32]/15 pb-8 flex flex-col md:flex-row md:items-end justify-between gap-6">
+      <div class="space-y-2 max-w-2xl">
+        <span class="text-xs font-semibold uppercase tracking-[0.16em] text-[#B65B43]">DESI FOLD Catalog</span>
+        <h1 class="font-editorial text-3xl sm:text-4xl font-bold text-[#183D32]">Custom Apparel &amp; Handkerchief Collections</h1>
+        <p class="text-xs sm:text-sm text-[#242522]/80 leading-relaxed">
+          Select a garment silhouette or handkerchief canvas below, preview colourways, and launch the 2D customization studio to design all sides independently.
+        </p>
+      </div>
+
+      <div id="shop-filters" class="flex flex-wrap gap-2" role="tablist" aria-label="Filter Collections">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <section id="shop-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Populated by JS -->
+    </section>
+
+    <section class="df-surface-muted p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div class="space-y-1">
+        <h2 class="text-base font-bold text-[#183D32]">Custom Orders &amp; Inquiries</h2>
+        <p class="text-xs text-[#242522]/80 max-w-2xl">
+          Every DESI FOLD piece is customized to your artwork and fabric choice. Design in the 2D Studio, export your 4 JPG previews, and send your order directly to @desifold on Instagram.
+        </p>
+      </div>
+      <a href="contact.html" class="df-btn-outline px-4 py-2 text-xs font-semibold shrink-0">Ask About Custom Orders</a>
+    </section>
+  </main>
+
+  <div id="df-site-footer"></div>
+
+  <script defer src="assets/js/catalog.js"></script>
+  <script defer src="assets/js/site.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const cat = window.DesiFoldCatalog;
+      if (!cat) return;
+
+      const categories = ['All', 'T-Shirt', 'Hoodie', 'Customizable Handkerchief'];
+      let activeCat = 'All';
+      const selectedColors = {};
+      cat.GARMENT_STYLES.forEach((s) => {
+        selectedColors[s.id] = '#F5F0E6';
+      });
+
+      function renderFilters() {
+        const mount = document.getElementById('shop-filters');
+        mount.innerHTML = categories
+          .map(
+            (c) => `
+          <button type="button" data-cat="${c}" class="shop-filter-btn px-3.5 py-2 rounded-md text-xs font-semibold df-transition border ${
+            activeCat === c
+              ? 'bg-[#183D32] text-[#F5F0E6] border-[#183D32]'
+              : 'bg-white text-[#242522] border-[#183D32]/20 hover:border-[#183D32]'
+          }">${c}</button>
+        `
+          )
+          .join('');
+
+        mount.querySelectorAll('.shop-filter-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeCat = btn.dataset.cat;
+            renderFilters();
+            renderProducts();
+          });
+        });
+      }
+
+      function renderProducts() {
+        const grid = document.getElementById('shop-grid');
+        const list =
+          activeCat === 'All'
+            ? cat.GARMENT_STYLES
+            : cat.GARMENT_STYLES.filter((g) => g.category === activeCat);
+
+        grid.innerHTML = list
+          .map(
+            (item) => `
+          <article class="df-surface p-5 flex flex-col justify-between gap-4">
+            <div>
+              <div class="bg-[#F5F0E6] rounded-md border border-[#183D32]/10 p-3 flex items-center justify-center">
+                <canvas id="shop-canvas-${item.id}" width="320" height="320" class="w-full max-w-[260px] h-auto" aria-label="${item.name} 2D preview"></canvas>
+              </div>
+
+              <div class="mt-4 space-y-2">
+                <div>
+                  <span class="text-[11px] font-semibold uppercase tracking-wider text-[#B65B43]">${item.category}</span>
+                  <h2 class="font-editorial text-lg font-bold text-[#183D32]">${item.name}</h2>
+                </div>
+                <p class="text-xs text-[#242522]/80 leading-relaxed">${item.desc}</p>
+              </div>
+            </div>
+
+            <div class="space-y-4 pt-3 border-t border-[#183D32]/10">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-[#242522]/75">Colour</span>
+                <div class="flex items-center gap-1.5">
+                  ${cat.GARMENT_COLORS.map(
+                    (col) => `
+                    <button type="button" data-style="${item.id}" data-hex="${col.hex}" title="${col.name}" aria-label="Select ${col.name} for ${item.name}" class="shop-swatch w-5 h-5 rounded-full border df-transition ${
+                      selectedColors[item.id] === col.hex ? 'ring-2 ring-[#D98A32] ring-offset-1 border-[#183D32]' : 'border-[#242522]/30'
+                    }" style="background-color:${col.hex}"></button>
+                  `
+                  ).join('')}
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between text-[11px] text-[#242522]/75">
+                <span>Editable Sides</span>
+                <span class="font-semibold text-[#183D32]">${item.isHandkerchief ? 'Square 2D Canvas (Front &amp; Back)' : 'Front · Back · L. Sleeve · R. Sleeve'}</span>
+              </div>
+
+              <a href="studio.html?product=${item.id}&color=${encodeURIComponent(selectedColors[item.id])}" class="df-btn-primary w-full py-2.5 text-xs font-semibold inline-flex items-center justify-center gap-2">
+                <i data-lucide="pen-tool" class="w-4 h-4 text-[#D98A32]"></i>
+                <span>Customize in 2D Studio</span>
+              </a>
+            </div>
+          </article>
+        `
+          )
+          .join('');
+
+        list.forEach((item) => {
+          const canvas = document.getElementById(`shop-canvas-${item.id}`);
+          if (canvas) {
+            cat.drawGarmentMockup2D(canvas.getContext('2d'), {
+              styleId: item.id,
+              sideId: 'front',
+              color: selectedColors[item.id],
+              W: canvas.width,
+              H: canvas.height,
+            });
+          }
+        });
+
+        grid.querySelectorAll('.shop-swatch').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            selectedColors[btn.dataset.style] = btn.dataset.hex;
+            renderProducts();
+          });
+        });
+
+        if (window.lucide) window.lucide.createIcons();
+      }
+
+      renderFilters();
+      renderProducts();
+    });
+  </script>
+</body>
+</html>
